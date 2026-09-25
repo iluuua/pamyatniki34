@@ -1,0 +1,24 @@
+[Unit]
+Description=Pamyatniki34 durable lead intake
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=pamyatniki34
+StateDirectoryMode=0700
+Environment=LEADS_DB=/var/lib/pamyatniki34/leads.sqlite3
+Environment=LEADS_PORT=8794
+EnvironmentFile=-/etc/pamyatniki34/leads.env
+ExecStart=/usr/bin/python3 /opt/pamyatniki34/lead_service.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pamyatniki34
+
+[Install]
+WantedBy=multi-user.target

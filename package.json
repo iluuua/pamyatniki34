@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-sitemap.mjs",
     "start": "vite preview --host 127.0.0.1",
     "lint": "oxlint app/site.js vite.config.ts",
     "format": "oxfmt"
