@@ -7,9 +7,9 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build && node scripts/generate-sitemap.mjs",
+    "build": "node scripts/generate-page-revisions.mjs && node scripts/generate-content.mjs && vite build && python3 scripts/generate-markdown.py && node scripts/generate-llms.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-agent-discovery.mjs",
     "start": "vite preview --host 127.0.0.1",
-    "lint": "oxlint app/site.js vite.config.ts",
+    "lint": "oxlint app/site.js app/analytics.js vite.config.ts",
     "format": "oxfmt"
   },
   "dependencies": {

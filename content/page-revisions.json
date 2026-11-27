@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "pages": {
+    "/uslugi/pamyatniki/": {
+      "sha256": "6476b32df6a931721cb16277836091200238836706065e9fc032f1baf7c983de",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/uslugi/ustanovka-pamyatnikov/": {
+      "sha256": "1d30f80c1800f9dac0acf02bf2eee9241b77f8d316d7d9c2cc9194492becbf1f",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/uslugi/ogrady-i-blagoustroystvo/": {
+      "sha256": "5438ef0bb7fd0687a346a721b42684b98476c60bf43767bb7d2da2843d044803",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/uslugi/uhod-za-mogilami/": {
+      "sha256": "889823bffa706d1e5a36f7c7ecd1c5a1bf314a0e232d2359a4f320e277621c2d",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/stoimost-pamyatnika/": {
+      "sha256": "82d4b16952fcc0c1a265aebcbadace785f4bb0963185c9e36d7fa6f88ca2abf8",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/podgotovka-zakaza-pamyatnika/": {
+      "sha256": "e0b7bc9c5132b87de380a0a93013e33fc8f430421660080b8d7eebd38a30c4a3",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/nadpis-na-pamyatnike/": {
+      "sha256": "8373f4589e02ebb856be84d450566ff2fb44f68aaba426433efad8cc6c011cce",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/": {
+      "sha256": "e40725fd95d364c2e8120eb9672d27fb9c633f47defc6e52773bc6a4f6000ca1",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/stati/voprosy-i-otvety/": {
+      "sha256": "8f75902898516d9b4dca3c77468fbfa6bf93bb425b9fe18e797bd0996549db4b",
+      "lastmod": "2026-11-07T09:14:56.149Z"
+    },
+    "/katalog/granitnye-pamyatniki/": {
+      "sha256": "557bdeea26c89b14388a34a3cd31274b54117541f96b091db8dbf94d41849983",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/mramornye-pamyatniki/": {
+      "sha256": "9e0cf19cfe5e197e5f51612760c8bf55fff817cc1c89325053b01d63d79cb9c6",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/uralskiy-tsvetok/": {
+      "sha256": "f4c6c7450398f7c0e0dac1ceae821936a024c9845892f762e7b478cb26b4845c",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/karelskiy-granit/": {
+      "sha256": "b86ba3fa3e94291ec8d1511a5e0fbfc1d418a01eed6dee9ed82f2442abf2ecef",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/krasnyy-granit/": {
+      "sha256": "14ce375ec7fbd96f331498673e28e255ce478e96402bce34102f38b7e047a0da",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/odinochnye-pamyatniki/": {
+      "sha256": "476042356bbabca7bb4d9a44b6e01df3a40cd9f5e521ccfb8240bf91ac565402",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/dvoynye-pamyatniki/": {
+      "sha256": "70c2242ded455e358bb9002929e83752f16e71d48d3af1ee726254adba1b33e4",
+      "lastmod": "2026-11-26T19:29:39.632Z"
+    },
+    "/katalog/semeynye-pamyatniki/": {
+      "sha256": "9ac39fc9a67806b3cded8c95af8414c44319e0c323c04fbf45266b73a87fea67",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/vertikalnye-pamyatniki/": {
+      "sha256": "1a073ba809fa96b3adc38814a748fe4505d694386e2e9b5f23cf03d44738dada",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/gorizontalnye-pamyatniki/": {
+      "sha256": "f8c1d88fa651306a74b820b9ae03a2c573acbf9c591f69ef98a6b8742adcbcec",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/figurnye-pamyatniki/": {
+      "sha256": "fdb95a7ab930b30b714e221d7992b99a77960f680a4396334f774a27ff5eb594",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/pamyatniki-s-krestom/": {
+      "sha256": "ef8d003902cdabf1f2b216165137dbd876f8f8dfe1d9eed788d3e6c3467bf008",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/detskie-pamyatniki/": {
+      "sha256": "e013ace69134ec184b691a105f96c4481e23f42bae2cc5478668d7b6b638b790",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/bolshie-pamyatniki/": {
+      "sha256": "40187a28a4e0f43240e39b66bee75331b5bb7dfccb81ef2e0ecaefde889b56d8",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/nedorogie-pamyatniki/": {
+      "sha256": "1868a8dec034b2cf09ffb7c39932dd057e108ff4611bfc5acdb69861f6897c61",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/katalog/model-f62/": {
+      "sha256": "ab81f52b244e6eec58d21eeafc47062aee99803bb53039f021b0397461b8b22f",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/katalog/model-f151/": {
+      "sha256": "d9dd958e8f5b8aa17ad0d57d294db967ec639d9f1487c899e6cdcb92930eb28c",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/katalog/memorialnye-kompleksy/": {
+      "sha256": "95d969a977d89cc1549b9c101fd6dcbc216159ca82052bbcc546dff6324a68db",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/tsvetniki/": {
+      "sha256": "4436e17cab246eb60434b67a1345ebf483b86bcb22e19846afe1eb97a53bea1f",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/nadgrobnye-plity/": {
+      "sha256": "f735f0f72ca9605b5f204f5e682c65fe288b59373c5c6e81077e1643146c27af",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/katalog/kresty/": {
+      "sha256": "13d7fb5221e9847781edd109c208f67c156dd193d04680487fc909b77bc11721",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/ogrady/": {
+      "sha256": "31114f8dd074e86aeda2e93a15110fa7cebb5e7677e0bf3bd26dc571de083c8b",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/stoly-i-lavochki/": {
+      "sha256": "a4654e3680f21ffc0f6920666df2620edc88157090d2e1b4f4662e0555e62eb3",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/vazy/": {
+      "sha256": "659b20a4699cb1f1129398f9432ebf981df455804f0926e550da160c486f2db3",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/pamyatnye-doski/": {
+      "sha256": "bef2513b39b0123ed3fe0b1231920e8d865eb6b0d7a21d8bd6e264aebe931ada",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/plity-dlya-kolumbariev/": {
+      "sha256": "a31bd13208142d6d271350f8372ea748064fb8e824860f4fe84bcbcd1668063b",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/uslugi/gravirovka/": {
+      "sha256": "a880fb7cf0da584ef0505c8b70a02738551114e3456e4057baae59a7d6c16769",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/ruchnaya-gravirovka/": {
+      "sha256": "9fc73b8e27cc24cf3c6c75d136f7c589608dc89ddda146627b6ae4f2f82aacd3",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/mashinnaya-gravirovka/": {
+      "sha256": "6f1596987a576e52eeffe2e2bbd1928c5e6ccd70f50fffca49b67696cbaa3983",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/portrety/": {
+      "sha256": "95e3285344fbb0d0c9bdbdc417c856b1fecbc99d3466bfedc81e0de689445853",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/tsvetnye-portrety/": {
+      "sha256": "290efc304ecd2f637ceb8f6f0b61af30a54ae971ffa42ae659ce366f85711dab",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/fotokeramika/": {
+      "sha256": "abccd7c8db494b0b83fe2c4f2e1c96755bba19da794f85082067d821eb0fea9e",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/metallokeramika/": {
+      "sha256": "94b545e61539d6d293ed8b45791ea88553961293659026c43ceccf9a7055afec",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/foto-na-stekle/": {
+      "sha256": "c4962c773c708a4070cf1a0ac540d526de5f9f5ed6efd681bab5aed0da02e314",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/vosstanovlenie-fotografiy/": {
+      "sha256": "2f6ba0d3c65b9a2ee44f7a681ad5ff7395eae9c4f5f334bb96feb2e0dfd47cc4",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/gravirovka-s-vyezdom/": {
+      "sha256": "d0965d59bbd3f6b5ad5a2947362160d3169dfcf97b33c1ee185ef1e0715cadf5",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/maket-pamyatnika/": {
+      "sha256": "5534eab8aa4ceaacbcc0c053d0eb0e68e3e7d034dee17cabf3154fb8669a6b91",
+      "lastmod": "2026-11-02T15:38:43.796Z"
+    },
+    "/uslugi/ukladka-plitki/": {
+      "sha256": "7b80cc860996c43c91fddb3b7536e1cb10e891bd3fe9153c6f4177c3b465f778",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/osnovanie-pod-pamyatnik/": {
+      "sha256": "a2195575df2b9b3536f4f9c380a81601025c32e947ff233a100579783c2e6d2a",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/shcheben-i-mramornaya-kroshka/": {
+      "sha256": "3023dfa35d927f6c8100ff69f2e841e05fbbcd22807fd72607c18f204bd58337",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/ustanovka-bordyurov/": {
+      "sha256": "1ba381d3e2e7ac24d1cfab1dbc6ebd5d78d30f23c9569ea3176e2aa4c651179c",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/demontazh/": {
+      "sha256": "2b85180db8d1f94ce6c9f1e45c4180537d40fdb5f52d0b1c93a2239332a106d6",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/hranenie-pamyatnika/": {
+      "sha256": "e4496dc9261c032831aed81b2e75e9a1f0315c2d2fb70728750738a799960489",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/restavratsiya/": {
+      "sha256": "b1973f12ed1a2aaf451e09bbef17a44a4764fe1bcfcedc6138f3469a4919eb11",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/remont-osnovaniya/": {
+      "sha256": "ffc676d844a7ed8056a2036d5714b481274af56dbd91b219d9f9dc942453e3f7",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/ustanovka-chuzhogo-pamyatnika/": {
+      "sha256": "3157610597b3430b8f5def108e9975c501bf6180583153005dbbc31dd1ae39d9",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/regulyarnyy-uhod/": {
+      "sha256": "c6bcd42e61a3c5c51f1a7916b19959137f35596c99dcee08fc3b853d3deed7b6",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/uslugi/zashchitnoe-pokrytie/": {
+      "sha256": "f4fddf84a22c3079efbca14c19de45de2fed48bd9f7a2966981b85bca8300d7a",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/dva-portreta-na-granite/": {
+      "sha256": "7fe362b3d10956bf8034c0525b08f29a5fb10d4eff6fa70b320b150bae6f3e4b",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/tsvetnoy-portret-i-blagoustroystvo/": {
+      "sha256": "ea3388a64205226bb856f5ca5be465b2c9920435ced13e5360077d19f752f958",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/semeynyy-kompleks/": {
+      "sha256": "beb676a58013c839d5f8cc1f1bb493d5aad5a61f3cde93229380469993774872",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/pamyatnik-s-ogradoy/": {
+      "sha256": "59257c2976f3d9e6235aa44846f6f44ccd3eed02cef7ddc59ff202c92629699a",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/dvoynoy-pamyatnik-s-krestom/": {
+      "sha256": "5af7c0dec5dd050525ce636f0e94ad621011f5e95d1e5550cd75f8f65a5543f7",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/vosstanovlenie-uchastka/": {
+      "sha256": "a0a32fa07cbda33e90073cb827c6ea9731cfa9c0a2ca0e83c3e9eac68fcba714",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/stati/vybor-materiala/": {
+      "sha256": "880ea1d263971be8ebd9460e223ee12123ac52f68c813aa417142ad507f18cdb",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/podgotovka-k-ustanovke/": {
+      "sha256": "52c981ed761b8be0b258b9a44de67fbfe6978a4bd079a8453997b3ace80796e6",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/foto-dlya-portreta/": {
+      "sha256": "720f1d58f075d430c6a4436aae5e488213dcc4f3f93cb81aec8279b84dcb2424",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/formy-i-semeynye-pamyatniki/": {
+      "sha256": "e75524908211324fd3eccc0d24e0f2200211145d1ee84b5fa08a89d10dd063a9",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/pamyatnik-naklonilsya/": {
+      "sha256": "98ceb16c867c945a1f956f3959ebb536f2be577c01176fb43e29ee0bd5f9833d",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/uhod-v-techenie-goda/": {
+      "sha256": "d45c84c2a94a0f3b8aea720709fb9c791d70ed05d319a0bde9410ad38678252b",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/informaciya/o-masterskoy/": {
+      "sha256": "09cd8960a1baf4082468562e311d655cddff196b1941aaa2b3cbc81b4c7c03d0",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/informaciya/kontakty/": {
+      "sha256": "99032cb34aed3a19548e47135873462fc8883b8713d46dbfbabbfd8e4582047a",
+      "lastmod": "2026-11-07T09:14:56.149Z"
+    },
+    "/informaciya/dostavka-i-zakaz/": {
+      "sha256": "35c38cf5ad0d480f6240a0a695106dc37e159ca6e6f464f22baf1cd77a1db02a",
+      "lastmod": "2026-11-02T15:38:43.796Z"
+    },
+    "/informaciya/kladbishcha-i-vyezd/": {
+      "sha256": "7db77a6e73856de0cd0c1e1449b2cef087e6b376ec0d8f9f16ce953a4aea6cda",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/informaciya/podbor-zakaza/": {
+      "sha256": "52c26bd8745487878317139214da24c966c4fb0c9ee45c858fce230c7aa3fe60",
+      "lastmod": "2026-11-07T09:14:56.149Z"
+    },
+    "/katalog/": {
+      "sha256": "8c2a0f878ec16e5a02310230e94c78796f4ae27def48300b32d649cbad0120c9",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/uslugi/": {
+      "sha256": "8ddc370d0557859d408992ffa2bb287e37a53baf94d9a4b101ae7e33f1d672a8",
+      "lastmod": "2026-10-10T16:01:38.800Z"
+    },
+    "/raboty/": {
+      "sha256": "b02369f3d59569f8f7139a9e697d8eb53a8544ba3f5bdd79b0cfec5ffe5010ef",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/informaciya/": {
+      "sha256": "5b9d32e871ab25d49ff87b4c695fa823322e3d84d8f8b3a569404ae839a297ce",
+      "lastmod": "2026-11-07T09:14:56.149Z"
+    },
+    "/katalog/metallicheskie-pamyatniki/": {
+      "sha256": "fc139deb3d9124872b63d9499a5e2421be6b4499d0385d8c4ea5823d225fca88",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/katalog/ramki-pod-granit/": {
+      "sha256": "146d13048ad8afa9573d858c4fb1554d31aa61ff72a4c0ffc3b6433fa9af444b",
+      "lastmod": "2026-10-16T16:30:49.847Z"
+    },
+    "/stati/polirovka-granita/": {
+      "sha256": "dcf8f058609e58580ef2d30e6e421d0b424e05b81ba09fb23d64e998a6906226",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/plitka-bruschatka-kroshka/": {
+      "sha256": "6488857ae6c56fc5dd2d1d852a59ce80591fef6d22bea7f561d434ec7d8b39bd",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/razmery-ogrady/": {
+      "sha256": "f245ec45dbd19e2c7cb38dc2bdeea399574ce718dc4ebe3c338cf383b00ee607",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/pamyatnik-ryadom-s-sushchestvuyushchim/": {
+      "sha256": "7a0203edce8cd922e152fe666d5af31a59e160a538164265b3a96165d9a72e0d",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/demontazh-i-hranenie/": {
+      "sha256": "9614949cf484df61885036a57124b869a1e6034caa8416bb93380fd2585e7c0e",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/stati/distantsionnaya-priemka/": {
+      "sha256": "eaa667128aabfe9440cf110b82c4c80eb6528e0195156c0e46e2e3b4c861f328",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/tri-portreta-na-gorizontalnoy-stele/": {
+      "sha256": "e5f27e8d8ee2ad57562384a19c8ce42abafae663826d9aa77bc67dda82bc6f3d",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/gravirovka-vertikalnyh-stel/": {
+      "sha256": "28c908aac6f7b99e3393af73bfb08b684429f84f55a1d997c2a5a2bdc0e90842",
+      "lastmod": "2026-11-27T06:34:23.816Z"
+    },
+    "/raboty/pamyatnik-na-dvoih-s-hraneniem/": {
+      "sha256": "38f4e0acda9529252152ff1838c96ecd9fa203fa13d26ef8c1e72b8384719689",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/semejnaya-stela-s-tremya-portretami/": {
+      "sha256": "2733f3beef0b2c051cb01559a2d4aaa8f927598801fb8ca545c7235d215bcbeb",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/vertikalnaya-stela-na-dvoih/": {
+      "sha256": "07f8020e7882ccd97b0074cc9cd4c91710ef203d682d6019cf46a48ec69ccd30",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/tri-portreta-po-semejnym-fotografiyam/": {
+      "sha256": "6414bb22220bdd80ebd732509b25430e4e5e2e6857874a2942cef0acf400dae8",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/dva-portreta-s-krestom-i-zvezdoy/": {
+      "sha256": "91624e3e66614d204ae76f601d35a66815cccf153f66b592c341e3a2f37f81bf",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/semeynaya-stela-s-portretami-i-rozami/": {
+      "sha256": "f2439255ca86cd354827e4ae42f0839dd5223befc18aa586e22837186d85d5c1",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/pamyatnik-s-tsvetnym-portretom-i-belym-tsvetnikom/": {
+      "sha256": "4a0c4f4d8b4181cadff60465de7f08799511165ff3143d5099296d1a634c9b90",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/pamyatnik-v-forme-knigi/": {
+      "sha256": "bd83c89164b063af5ee65761f4b6e8b4b6f853242dbbfa06e1c8a70b840781fc",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/raboty/maket-figurnogo-pamyatnika-s-portretom/": {
+      "sha256": "ade734ee4bdfdd46e3c5362aca01a99aae670495e0ed42b9a7c2598bb2be81b0",
+      "lastmod": "2026-11-27T06:36:50.383Z"
+    },
+    "/": {
+      "sha256": "334e91c37eda3646b9289fedb1717da69a2ee8ef7bd376b985cabe99044d96ef",
+      "lastmod": "2026-11-27T06:40:48.413Z"
+    }
+  }
+}

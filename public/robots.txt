@@ -1,4 +1,7 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+Disallow: /api/
 
 Sitemap: https://pamyatniki34.ru/sitemap.xml
+Sitemap: https://pamyatniki34.ru/video-sitemap.xml

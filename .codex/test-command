@@ -3,16 +3,22 @@ set -euo pipefail
 npm run build
 npm run lint
 node --check app/site.js
+node --check app/analytics.js
+node --check scripts/generate-content.mjs
+node scripts/generate-page-revisions.mjs --check
+node tests/analytics-consent.mjs
+work/agent-api-venv/bin/python -m unittest discover -s tests -v
 python3 - <<'PY'
 from pathlib import Path
 from html.parser import HTMLParser
 import json
 class Check(HTMLParser):
- def __init__(self): super().__init__(); self.ids=set(); self.anchors=[]; self.assets=[]; self.h1=0
+ def __init__(self): super().__init__(); self.ids=set(); self.anchors=[]; self.assets=[]; self.h1=0; self.robots=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if 'id' in a: self.ids.add(a['id'])
   if tag=='h1': self.h1+=1
+  if tag=='meta' and a.get('name')=='robots': self.robots.append(a.get('content',''))
   if tag=='a':
    href=a.get('href',''); assert href and href!='#', 'Empty link'
    if href.startswith('#'): self.anchors.append(href[1:])
@@ -22,37 +28,139 @@ c=Check(); html=Path('dist/index.html').read_text(); c.feed(html)
 assert c.h1==1
 assert all(x in c.ids for x in c.anchors), 'Missing anchor target'
 for p in c.assets: assert (Path('dist')/p.removeprefix('./').lstrip('/')).is_file(),p
-assert '<title>Мастерская памятников в Волгограде</title>' in html
+assert '<title>Памятники в Волгограде: изготовление и установка | Мастерская</title>' in html
 assert '<link href="https://pamyatniki34.ru/" rel="canonical"/>' in html
 assert '<meta content="https://pamyatniki34.ru/" property="og:url"/>' in html
 assert '<meta content="summary_large_image" name="twitter:card"/>' in html
 assert '"url":"https://pamyatniki34.ru/"' in html
-assert Path('dist/robots.txt').read_text() == 'User-agent: *\nAllow: /\n\nSitemap: https://pamyatniki34.ru/sitemap.xml\n'
+robots=Path('dist/robots.txt').read_text()
+assert 'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\n' in robots
+assert 'Sitemap: https://pamyatniki34.ru/sitemap.xml' in robots
+assert 'Sitemap: https://pamyatniki34.ru/video-sitemap.xml' in robots
 assert '<loc>https://pamyatniki34.ru/</loc>' in Path('dist/sitemap.xml').read_text()
 assert 'href="#max-contact"' not in html
-from urllib.parse import urlparse, parse_qs
+max_url='https://max.ru/u/f9LHodD0cOJLyJewhE9x8UO82qZJst5mzitVIepa8aP8voxMmpGcL3Qi8Zs'
+telegram_url='https://t.me/Rutialvolgograd'
 class CTA(HTMLParser):
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if tag=='a' and 'messenger-cta' in a.get('class',''):
-   u=urlparse(a['href']);assert u.netloc=='max.ru' and u.path=='/u/f9LHodD0cOKDGt_jjh26fJzb10jy5HNpTv4QwadNBBOiDXziSNCV3Mfv2G4'
-   assert not u.query
-  if tag=='a' and 'telegram-link' in a.get('class',''):
-   u=urlparse(a['href']);assert u.netloc=='t.me' and u.path=='/Rutialvolgograd'
-   assert not u.query
+  if tag=='a' and a.get('href','').startswith('tel:'):
+   assert a['href']=='tel:+79330693921', 'Outdated telephone link'
+  if tag=='a' and a.get('href','').startswith('https://t.me/'):
+   assert a['href']==telegram_url, 'Outdated Telegram profile'
+  if tag=='a' and a.get('href','').startswith('https://max.ru/'):
+   assert a['href']==max_url, 'Outdated MAX profile'
+   assert a.get('target')=='_blank' and 'noopener' in a.get('rel','')
 CTA().feed(html)
+assert html.count('href="'+telegram_url+'"')==2
+assert html.count('href="'+max_url+'"')==3
 assert '08:30' not in html and '18:30' not in html and '14:30' not in html
-assert html.count('aria-label="5 из 5 звёзд"') == 2
+assert 'Очень благодарна Надежде' in html
+assert 'maps-reviews-widget/138048104778' in html and 'reviews?add-review' in html
+assert '<details' not in html
+assert not any(tag in html.lower() for tag in ['<form', '<input', '<textarea', '<select']), 'Home must have no forms or fields'
+assert 'Позвонить Валентине' in html
+assert '"legalName":"ИП Осадчая Валентина Владимировна"' in html
+assert '"taxID":"344200867120"' in html
+for legal_name in ['privacy.html','consent.html','review-consent.html']:
+ legal_text=(Path('dist')/legal_name).read_text()
+ legal_check=Check(); legal_check.feed(legal_text)
+ assert legal_check.h1==1
+ assert 'noindex, follow' in legal_text
+ assert 'Осадч' in legal_text and 'Валентин' in legal_text
+ assert '344200867120' in legal_text and '326344300134679' in legal_text
+ assert ('7 ноября 2026 года' if legal_name=='privacy.html' else '2 ноября 2026 года') in legal_text
+ assert legal_text.count('class="analytics-consent"')==1
+ assert 'class="consent-accept"' in legal_text and 'class="consent-reject"' in legal_text
+ assert 'class="analytics-settings"' in legal_text
+ assert 'type="module"' in legal_text
+ assert '/app/analytics.js' not in legal_text, 'Uncompiled analytics module'
+print('PASS: legal pages keep noindex and expose consent-gated compiled analytics')
 assert 'sms:' not in html
 assert 'Принадлежности из камня' not in html
 assert '01 / Детали, которые важны' not in html
 assert 'Уборка мест захоронения' in html
-assert 'Стоимость по вашему проекту' in html
-assert 'https://t.me/Rutialvolgograd' in html
-assert 'https://max.ru/u/f9LHodD0cOKDGt_jjh26fJzb10jy5HNpTv4QwadNBBOiDXziSNCV3Mfv2G4' in html
+assert 'Стоимость памятника' in html
 assert 'max-contact' not in html
 assert '↗' not in html
-for s in ['+79275387474','138048104778','09:00','18:00','25','Своё производство','QR-код','Татаринова','Евгений Суров','рассрочка']:
+for s in ['+79330693921','138048104778','09:00','18:00','QR-код','Татаринова','Евгений Суров','рассрочка']:
  assert s in html,s
 print(f'PASS: {len(c.assets)} image references, {len(c.anchors)} anchor links, business facts, static build, JavaScript syntax')
+
+# Every published page is reachable, unique and represented in the canonical sitemap.
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
+pages=[x for x in json.loads(Path('content/pages.json').read_text()) if x['published']]
+titles=set(); canonicals=set()
+for page in pages:
+ file=Path('dist')/page['path'].strip('/')/'index.html'
+ text=file.read_text(); check=Check(); check.feed(text)
+ CTA().feed(text)
+ assert 'tel:+79330693921' in text, str(file)+' missing current phone'
+ assert 'href="'+max_url+'"' in text, str(file)+' missing current MAX profile'
+ assert 'href="'+telegram_url+'"' in text, str(file)+' missing current Telegram profile'
+ assert check.h1==1, str(file)+' must have one H1'
+ assert all(x in check.ids for x in check.anchors), str(file)+' anchor'
+ assert page['title'] not in titles; titles.add(page['title'])
+ canonical='https://pamyatniki34.ru'+page['path']; canonicals.add(canonical)
+ assert f'href="{canonical}" rel="canonical"' in text
+ assert check.robots and all('noindex' not in rule.lower() for rule in check.robots), 'Page-level noindex'
+ assert not any(tag in text.lower() for tag in ['<form', '<input', '<textarea', '<select']), str(file)+' must have no forms or fields'
+ assert 'analytics-consent' in text
+ for asset in check.assets:
+  target=(Path('dist')/asset.lstrip('/')) if asset.startswith('/') else (file.parent/asset)
+  assert target.is_file(), asset
+ class Links(HTMLParser):
+  def handle_starttag(self,tag,attrs):
+   a=dict(attrs)
+   if tag=='a' and a.get('href','').startswith('/'):
+    path=urlsplit(a['href']).path
+    target=Path('dist')/path.lstrip('/')
+    if path.endswith('/'): target=target/'index.html'
+    assert target.is_file(), f'{file}: broken internal link {path}'
+ Links().feed(text)
+ tree=ElementTree.fromstring(Path('dist/sitemap.xml').read_text())
+ sitemap={x.text for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+ assert canonical in sitemap
+assert sitemap==canonicals|{'https://pamyatniki34.ru/'}
+assert all('/privacy' not in u and '/consent' not in u and '?' not in u for u in sitemap)
+print(f'PASS: {len(pages)} published pages, unique titles/canonicals, H1, no forms or fields, anchors, internal links, assets, sitemap exclusions')
+
+# Markdown covers the same public canonical pages; private forms and scripts stay out.
+for canonical in sitemap:
+ path=urlsplit(canonical).path
+ folder=Path('dist')/path.lstrip('/')
+ markdown=folder/'index.md'
+ text=markdown.read_text()
+ assert canonical in text and text.startswith('---\n'),str(markdown)
+ assert 'ai-train=yes' in text
+ assert '# ' in text
+ assert '<script' not in text and '<form' not in text and '/api/leads' not in text
+ html=(folder/'index.html').read_text()
+ assert html.count('type="text/markdown"')==1, str(folder)
+assert len(list(Path('dist').rglob('*.md')))==len(sitemap)+2
+assert Path('dist/auth.md').read_text().startswith('# auth.md')
+assert Path('dist/agent/api-docs.md').is_file()
+resource_metadata=json.loads(Path('dist/.well-known/oauth-protected-resource').read_text())
+authorization_metadata=json.loads(Path('dist/.well-known/oauth-authorization-server').read_text())
+assert resource_metadata['resource']=='https://pamyatniki34.ru'
+assert resource_metadata['authorization_servers']==[authorization_metadata['issuer']]
+assert authorization_metadata['agent_auth']['claim_uri']==authorization_metadata['registration_endpoint']
+assert authorization_metadata['agent_auth']['anonymous']['credential_types_supported']==['oauth_client_credentials']
+for name in ['privacy.md','consent.md','review-consent.md']:
+ assert not (Path('dist')/name).exists()
+print(f'PASS: {len(sitemap)} public Markdown versions; no private documents, form markup or scripts')
+
+# Retired business contacts must not survive in generated pages or the agent snapshot.
+for file in Path('dist').rglob('*'):
+ if not file.is_file() or file.suffix not in {'.html','.md','.txt','.json'}: continue
+ text=file.read_text()
+ for old in ['+79275387474','+7 (927) 538-74-74','344345855350','326344300082408',
+             'Nspurysheva@bk.ru','Nadezhda_graver',
+             'https://max.ru/u/f9LHodD0cOKDGt_jjh26fJzb10jy5HNpTv4QwadNBBOiDXziSNCV3Mfv2G4',
+             'Спурышева','Спурышевой']:
+  assert old not in text, f'{file}: retired business contact {old}'
+contacts=Path('dist/informaciya/kontakty/index.html').read_text()
+assert 'ИП Осадчая Валентина Владимировна' in contacts and 'ОКВЭД: 23.70' in contacts
+print('PASS: current phone/operator details propagated to HTML, Markdown, llms.txt and agent snapshot')
 PY

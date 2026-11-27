@@ -38,3 +38,9 @@ next-env.d.ts
 /work/
 __pycache__/
 *.pyc
+
+# Static pages generated from the published content manifest
+/uslugi/
+/stati/
+
+.codex/tmp/

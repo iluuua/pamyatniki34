@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#183e35"/><text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="43" fill="#f6f4ef">М</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#a48153" d="M8 22 37 6v50H8z"/>
+  <path fill="#c5a375" d="M8 22 37 6v5L12 25v31H8z"/>
+  <path fill="#252624" stroke="#e5d5bd" stroke-width="2" d="M34 24 55 36l3 20H34z"/>
+</svg>
