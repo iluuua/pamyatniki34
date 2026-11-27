@@ -13,6 +13,7 @@ const component = pattern => {
 };
 const header = component(/<div class="top-address[\s\S]*?<\/header>(?:<\/div>)?/)
   .replace(/href="#([^"]+)"/g, 'href="/#$1"');
+const brandLinks = component(/<link href="\/images\/workshop-favicon[^>]+>\s*<link href="\/images\/workshop-touch[^>]+>/);
 const contactSection = component(/<section class="lead-section[\s\S]*?<\/section>/);
 const footer = component(/<footer[\s\S]*?<\/footer>/)
   .replace(/href="#([^"]+)"/g, 'href="/#$1"');
@@ -57,7 +58,12 @@ for (const page of pages) {
       new Set(questions.map(item => item.question)).size !== questions.length)) {
     throw new Error(`Invalid FAQ questions: ${page.path}`);
   }
-  const body = page.kind === 'faq' ? questions.map(item => `<section class="faq-entry"><h2>${escape(item.question)}</h2><p>${item.answer}</p></section>`).join('\n') : page.body;
+  const body = page.kind === 'faq' ? questions.map(item => `<section class="faq-entry"><h2>${escape(item.question)}</h2><p>${item.answer}</p></section>`).join('\n') : page.body.replace(
+    /<a href="(\/images\/[^"\s]+)"[^>]*>(<img\b[^>]*>)<\/a>/g,
+    '<a class="gallery-open" href="$1">$2</a>',
+  );
+  const activeHref = page.path === '/informaciya/kontakty/' ? page.path : sectionUrl;
+  const pageHeader = header.replace(`<a href="${activeHref}">`, `<a href="${activeHref}" aria-current="${page.path === activeHref ? 'page' : 'location'}">`);
   const breadcrumb = [{ '@type': 'ListItem', position: 1, name: 'Главная', item: origin + '/' }];
   if (page.kind !== 'collection') breadcrumb.push({ '@type': 'ListItem', position: 2, name: sectionName, item: origin + sectionUrl });
   breadcrumb.push({ '@type': 'ListItem', position: breadcrumb.length + 1, name: page.h1, item: url });
@@ -88,7 +94,7 @@ for (const page of pages) {
   const imagePath = page.image ? `/images/${page.image}` : '';
   const editorial = page.image?.startsWith('editorial/');
   const portraitPhoto = !editorial && page.imageHeight > 1.15 * page.imageWidth;
-  const image = imagePath ? `<figure class="content-photo${editorial ? ' is-editorial' : portraitPhoto ? ' is-portrait' : ''}"><a class="gallery-open" href="${imagePath}" aria-label="Открыть изображение"><img src="${imagePath}" alt="${escape(page.imageAlt)}" width="${page.imageWidth || 960}" height="${page.imageHeight || 960}" fetchpriority="high"/></a>${page.imageCaption ? `<figcaption>${escape(page.imageCaption)}</figcaption>` : ''}</figure>` : '';
+  const image = imagePath ? `<figure class="content-photo${editorial ? ' is-editorial' : portraitPhoto ? ' is-portrait' : ''}"><a class="gallery-open" href="${imagePath}" aria-label="Открыть изображение"><img src="${imagePath}" alt="${escape(page.imageAlt)}" width="${page.imageWidth || 960}" height="${page.imageHeight || 960}" fetchpriority="high"/></a></figure>` : '';
   const relatedCards = cards(page);
   const dateLabel = page.date ? new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(page.date)) : '';
   const modifiedLabel = page.dateModified && page.dateModified !== page.date ? new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(page.dateModified)) : '';
@@ -102,18 +108,22 @@ for (const page of pages) {
 <meta property="og:title" content="${escape(page.title)}"/><meta property="og:description" content="${escape(page.description)}"/><meta property="og:url" content="${url}"/>
 <meta property="og:image" content="${origin}/images/${page.image || 'work-01-960.webp'}"/><meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${escape(page.title)}"/><meta name="twitter:description" content="${escape(page.description)}"/>
-<link href="/favicon.svg" rel="icon" type="image/svg+xml"/><meta name="theme-color" content="#1b1b19"/>
+${brandLinks}<meta name="theme-color" content="#1b1b19"/>
 <link href="/fonts/fonts.css" rel="stylesheet"/><link href="/app/globals.css" rel="stylesheet"/><link href="/app/content.css" rel="stylesheet"/>
 <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script><script src="/app/site.js" type="module"></script>
 </head><body class="content-page" data-page-kind="${page.kind}" data-page-cluster="${escape(page.cluster || group)}"${page.kind === 'product' ? ` data-product-id="${page.model}" data-product-name="${escape(page.h1)}"` : ''}><a class="skip" href="#main">Перейти к содержанию</a>
-${header}
-<main id="main"><div class="wrap"><nav class="breadcrumbs" aria-label="Путь к странице"><a href="/">Главная</a><span aria-hidden="true">/</span>${page.kind === 'collection' ? `<span>${sectionName}</span>` : `<a href="${sectionUrl}">${sectionName}</a>`}</nav>
-<section class="content-hero ${image ? 'with-photo' : ''}"><div><h1>${escape(page.h1)}</h1><p class="content-intro">${escape(page.intro)}</p>${page.date ? `<p class="article-byline">Мастерская памятников · <time datetime="${page.date}">${dateLabel}</time>${modifiedLabel ? ` · Обновлено <time datetime="${page.dateModified}">${modifiedLabel}</time>` : ''}</p>` : page.kind === 'service' ? '<a class="button" href="#request">Обсудить заказ</a>' : ''}</div>${image}</section>
+${pageHeader}
+<main id="main">
+<div class="content-masthead"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Путь к странице"><a href="/">Главная</a><span aria-hidden="true">/</span>${page.kind === 'collection' ? `<span aria-current="page">${sectionName}</span>` : `<a href="${sectionUrl}">${sectionName}</a>`}</nav>
+<section class="content-hero${image ? ' with-photo' : ''}"><div><h1>${escape(page.h1)}</h1><p class="content-intro">${escape(page.intro)}</p>${page.date ? `<p class="article-byline">Мастерская памятников · <time datetime="${page.date}">${dateLabel}</time>${modifiedLabel ? ` · Обновлено <time datetime="${page.dateModified}">${modifiedLabel}</time>` : ''}</p>` : page.kind === 'service' ? '<a class="button" href="#request">Обсудить заказ</a>' : ''}</div>${image}</section>
+</div></div>
+<div class="wrap content-main">
 ${catalogGroups(page)}
-<article id="article" class="content-body ${page.kind === 'collection' ? 'content-wide' : ''}">${body}</article>
+<article id="article" class="content-body${page.kind === 'collection' || page.kind === 'category' ? ' content-wide' : ''}">${body}</article>
 ${relatedCards ? `<section class="content-related" aria-labelledby="related-heading"><h2 id="related-heading">По теме</h2><div class="content-cards">${relatedCards}</div></section>` : ''}
 </div>
-${contactSection}</main>${footer}${excludeSnippet(consent)}${image || page.catalogGroups?.length ? photoViewer : ''}</body></html>\n`;
+<div class="content-contact">${contactSection}</div></main>${footer}${excludeSnippet(consent)}${image || page.catalogGroups?.length || body.includes('class="gallery-open"') ? photoViewer : ''}</body></html>\n`;
   const file = join(page.path.slice(1), 'index.html');
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);

@@ -26,6 +26,10 @@ class Check(HTMLParser):
    assert a.get('alt'), 'Missing image alt'; self.assets.append(a['src'])
 c=Check(); html=Path('dist/index.html').read_text(); c.feed(html)
 assert c.h1==1
+brand_icon='workshop-favicon-v2.svg'
+assert brand_icon in html and (Path('dist/images')/brand_icon).is_file()
+assert 'class="site-footer"' in html
+assert '<figcaption>Иллюстрация</figcaption>' not in html
 assert all(x in c.ids for x in c.anchors), 'Missing anchor target'
 for p in c.assets: assert (Path('dist')/p.removeprefix('./').lstrip('/')).is_file(),p
 assert '<title>Памятники в Волгограде: изготовление и установка | Мастерская</title>' in html
@@ -66,6 +70,7 @@ for legal_name in ['privacy.html','consent.html','review-consent.html']:
  legal_text=(Path('dist')/legal_name).read_text()
  legal_check=Check(); legal_check.feed(legal_text)
  assert legal_check.h1==1
+ assert brand_icon in legal_text and 'class="legal-page"' in legal_text
  assert 'noindex, follow' in legal_text
  assert 'Осадч' in legal_text and 'Валентин' in legal_text
  assert '344200867120' in legal_text and '326344300134679' in legal_text
@@ -100,6 +105,8 @@ for page in pages:
  assert 'href="'+max_url+'"' in text, str(file)+' missing current MAX profile'
  assert 'href="'+telegram_url+'"' in text, str(file)+' missing current Telegram profile'
  assert check.h1==1, str(file)+' must have one H1'
+ assert brand_icon in text and 'class="content-masthead"' in text and 'class="site-footer"' in text, str(file)+' missing shared design'
+ assert '<figcaption>Иллюстрация' not in text, str(file)+' decorative caption'
  assert all(x in check.ids for x in check.anchors), str(file)+' anchor'
  assert page['title'] not in titles; titles.add(page['title'])
  canonical='https://pamyatniki34.ru'+page['path']; canonicals.add(canonical)

@@ -1,10 +1,14 @@
-/* Legal pages keep their document layout; consent controls match the site. */
-.analytics-settings{font:inherit;color:#292822;background:transparent;border:1px solid #a8b5a9;padding:8px 12px;cursor:pointer}
-.analytics-consent{position:fixed;z-index:90;left:20px;bottom:20px;max-width:420px;box-sizing:border-box;padding:20px;background:#fff;box-shadow:0 8px 32px #152e2660;border:1px solid #d5dbd5}
-.analytics-consent[hidden]{display:none}
-.analytics-consent p{font-size:.85rem;margin:0}
-.analytics-consent>div{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.analytics-consent button{font:inherit;border:1px solid #292822;background:#292822;color:#fff;padding:9px 12px;cursor:pointer}
-.analytics-consent .consent-reject{background:#fff;color:#292822}
-.analytics-consent button:focus-visible,.analytics-settings:focus-visible{outline:2px solid #292822;outline-offset:2px}
-@media(max-width:600px){.analytics-consent{left:12px;right:12px;bottom:12px;max-width:none}}
+.legal-page .analytics-settings {
+  padding: 8px 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #a28b70;
+  cursor: pointer;
+}
+
+.legal-page .analytics-consent {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 28px #1b1b192c;
+}
