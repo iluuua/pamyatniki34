@@ -50,3 +50,13 @@
     width: 100%;
   }
 }
+
+.review-rating {
+  color: #815831;
+  font: 700 1rem/1.2 Arial, sans-serif;
+  letter-spacing: .12em;
+  margin-bottom: .65rem;
+}
+.content-body > .review-rating + blockquote {
+  margin-top: .5rem;
+}
